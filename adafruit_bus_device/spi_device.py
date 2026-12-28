@@ -16,7 +16,8 @@ try:
     # Used only for type annotations.
     from busio import SPI
     from digitalio import DigitalInOut
-except ImportError:
+except (ImportError, RuntimeError):
+    SPI = None
     DigitalInOut = None
 
 
